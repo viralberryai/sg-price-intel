@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Competitor Price Intelligence — Singapore F&B</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; background: #f8f9fb; color: #1a1a2e; }
+
+  /* NAV */
+  nav { background: #0f2740; padding: 16px 40px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+  .logo { color: #fff; font-weight: 800; font-size: 18px; letter-spacing: -0.5px; }
+  .logo span { color: #FF6B6B; }
+  .nav-cta { background: #FF6B6B; color: #fff; padding: 10px 22px; border-radius: 8px; font-weight: 600; font-size: 14px; text-decoration: none; transition: background 0.2s; }
+  .nav-cta:hover { background: #e85555; }
+
+  /* HERO */
+  .hero { background: linear-gradient(135deg, #0f2740 0%, #1a3a52 100%); color: #fff; padding: 90px 40px 80px; text-align: center; }
+  .hero-badge { display: inline-block; background: rgba(255,107,107,0.2); color: #FF6B6B; border: 1px solid rgba(255,107,107,0.4); border-radius: 20px; padding: 6px 16px; font-size: 13px; font-weight: 600; margin-bottom: 24px; letter-spacing: 0.5px; }
+  .hero h1 { font-size: clamp(28px, 5vw, 52px); font-weight: 800; line-height: 1.15; margin-bottom: 20px; letter-spacing: -1px; }
+  .hero h1 span { color: #FF6B6B; }
+  .hero p { font-size: 18px; color: rgba(255,255,255,0.75); max-width: 580px; margin: 0 auto 36px; line-height: 1.7; }
+  .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { background: #FF6B6B; color: #fff; padding: 14px 32px; border-radius: 10px; font-weight: 700; font-size: 16px; text-decoration: none; }
+  .btn-secondary { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.3); padding: 14px 32px; border-radius: 10px; font-weight: 600; font-size: 16px; text-decoration: none; }
+
+  /* STATS */
+  .stats { background: #fff; padding: 50px 40px; }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; max-width: 1000px; margin: 0 auto; }
+  .stat-box { text-align: center; padding: 30px 20px; border-radius: 14px; background: #f8f9fb; border: 1px solid #e8ecf0; }
+  .stat-num { font-size: 40px; font-weight: 800; color: #0f2740; letter-spacing: -1px; }
+  .stat-num span { color: #FF6B6B; }
+  .stat-label { font-size: 14px; color: #666; margin-top: 6px; font-weight: 500; }
+
+  /* SECTION */
+  section { padding: 70px 40px; max-width: 1100px; margin: 0 auto; }
+  .section-tag { font-size: 13px; font-weight: 700; color: #FF6B6B; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 12px; }
+  h2 { font-size: clamp(24px, 4vw, 40px); font-weight: 800; color: #0f2740; line-height: 1.2; margin-bottom: 16px; letter-spacing: -0.5px; }
+  .section-sub { font-size: 17px; color: #555; max-width: 600px; line-height: 1.7; margin-bottom: 48px; }
+
+  /* PROBLEM / SOLUTION */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  @media(max-width:700px) { .two-col { grid-template-columns: 1fr; } }
+  .prob-card, .sol-card { background: #fff; border-radius: 16px; padding: 32px; border: 1px solid #e8ecf0; }
+  .prob-card h3 { color: #FF6B6B; font-size: 18px; font-weight: 700; margin-bottom: 20px; }
+  .sol-card h3 { color: #0f2740; font-size: 18px; font-weight: 700; margin-bottom: 20px; }
+  .check-list li { list-style: none; padding: 10px 0; border-bottom: 1px solid #f0f0f0; font-size: 15px; color: #444; display: flex; gap: 10px; align-items: flex-start; line-height: 1.5; }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list li::before { content: "✓"; color: #22c55e; font-weight: 700; flex-shrink: 0; }
+
+  /* DASHBOARD MOCKUP */
+  .mockup-wrap { background: #fff; border-radius: 20px; border: 1px solid #e8ecf0; overflow: hidden; box-shadow: 0 8px 40px rgba(0,0,0,0.08); }
+  .mockup-bar { background: #0f2740; padding: 12px 20px; display: flex; gap: 8px; align-items: center; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .mockup-title { color: rgba(255,255,255,0.6); font-size: 13px; margin-left: auto; margin-right: auto; }
+  .mockup-body { padding: 28px; }
+  .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 28px; }
+  .kpi { background: #f8f9fb; border-radius: 12px; padding: 18px; border: 1px solid #e8ecf0; }
+  .kpi-val { font-size: 26px; font-weight: 800; color: #0f2740; }
+  .kpi-val.red { color: #FF6B6B; }
+  .kpi-val.green { color: #22c55e; }
+  .kpi-label { font-size: 12px; color: #888; margin-top: 4px; font-weight: 500; }
+  .chart-area { background: #f8f9fb; border-radius: 12px; padding: 20px; border: 1px solid #e8ecf0; }
+  .chart-title { font-size: 14px; font-weight: 600; color: #333; margin-bottom: 20px; }
+  .bar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .bar-label { font-size: 12px; color: #555; width: 110px; flex-shrink: 0; text-align: right; }
+  .bar-track { flex: 1; background: #e8ecf0; border-radius: 6px; height: 28px; position: relative; overflow: visible; }
+  .bar-fill { height: 100%; border-radius: 6px; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; }
+  .bar-fill span { font-size: 12px; font-weight: 700; color: #fff; }
+  .avg-line { position: absolute; top: -6px; height: 40px; width: 2px; background: orange; }
+  .avg-line-label { position: absolute; top: -22px; font-size: 10px; color: orange; font-weight: 600; white-space: nowrap; transform: translateX(-50%); }
+
+  /* HOW IT WORKS */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; }
+  .step { text-align: center; padding: 28px 20px; }
+  .step-num { width: 48px; height: 48px; background: #0f2740; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; margin: 0 auto 16px; }
+  .step h4 { font-size: 16px; font-weight: 700; color: #0f2740; margin-bottom: 8px; }
+  .step p { font-size: 14px; color: #666; line-height: 1.6; }
+  .step-connector { display: flex; align-items: center; justify-content: center; font-size: 24px; color: #ccc; padding-top: 28px; }
+
+  /* PRICING */
+  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+  .pricing-card { background: #fff; border-radius: 16px; padding: 32px; border: 1px solid #e8ecf0; position: relative; }
+  .pricing-card.featured { background: #0f2740; border-color: #0f2740; color: #fff; }
+  .pricing-card.featured .price-label, .pricing-card.featured .feat-item { color: rgba(255,255,255,0.7); }
+  .pricing-card.featured h3, .pricing-card.featured .price-num { color: #fff; }
+  .popular-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #FF6B6B; color: #fff; font-size: 12px; font-weight: 700; padding: 4px 14px; border-radius: 20px; white-space: nowrap; }
+  .pricing-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+  .price-num { font-size: 42px; font-weight: 800; color: #0f2740; letter-spacing: -1px; line-height: 1; margin: 16px 0 4px; }
+  .price-label { font-size: 14px; color: #888; margin-bottom: 24px; }
+  .feat-list { list-style: none; }
+  .feat-item { padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 14px; color: #444; display: flex; gap: 8px; }
+  .pricing-card:not(.featured) .feat-item { border-bottom-color: #f0f0f0; }
+  .feat-item::before { content: "✓"; color: #22c55e; font-weight: 700; }
+
+  /* CTA */
+  .cta-section { background: linear-gradient(135deg, #0f2740, #1a3a52); color: #fff; text-align: center; padding: 80px 40px; border-radius: 24px; margin: 0 40px 80px; }
+  .cta-section h2 { color: #fff; margin-bottom: 16px; }
+  .cta-section p { color: rgba(255,255,255,0.75); font-size: 17px; max-width: 500px; margin: 0 auto 36px; }
+
+  /* FOOTER */
+  footer { background: #0f2740; color: rgba(255,255,255,0.5); text-align: center; padding: 24px 40px; font-size: 13px; }
+
+  @media(max-width:600px) {
+    nav { padding: 14px 20px; }
+    .hero { padding: 60px 20px 50px; }
+    section { padding: 50px 20px; }
+    .kpi-row { grid-template-columns: 1fr; }
+    .cta-section { margin: 0 20px 60px; padding: 50px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Price<span>Intel</span>.sg</div>
+  <a href="#pricing" class="nav-cta">See Pricing →</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🇸🇬 BUILT FOR SINGAPORE F&B BRANDS</div>
+  <h1>Know Your <span>Exact</span> Position<br>In The Market. Every Day.</h1>
+  <p>Automated competitor price tracking across FairPrice, RedMart and Cold Storage — with a live dashboard your whole team can access.</p>
+  <div class="hero-btns">
+    <a href="#pricing" class="btn-primary">Start from $299/mo</a>
+    <a href="#dashboard" class="btn-secondary">See Sample Dashboard</a>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-grid">
+    <div class="stat-box"><div class="stat-num">$<span>299</span></div><div class="stat-label">Starting price per month</div></div>
+    <div class="stat-box"><div class="stat-num">4<span>wks</span></div><div class="stat-label">From signup to live dashboard</div></div>
+    <div class="stat-box"><div class="stat-num">3<span>+</span></div><div class="stat-label">Retailers monitored daily</div></div>
+    <div class="stat-box"><div class="stat-num">400<span>%</span></div><div class="stat-label">Average client ROI</div></div>
+  </div>
+</div>
+
+<!-- PROBLEM / SOLUTION -->
+<section>
+  <div class="section-tag">The Problem</div>
+  <h2>Flying Blind on Pricing Costs You More Than You Think</h2>
+  <p class="section-sub">Most F&B brands in Singapore have no real-time visibility into what competitors charge — and they're leaving margin on the table because of it.</p>
+  <div class="two-col">
+    <div class="prob-card">
+      <h3>❌ Without Price Intelligence</h3>
+      <ul class="check-list">
+        <li>Manually checking 3+ retailers wastes hours every week</li>
+        <li>Competitor promotions go unnoticed until you lose volume</li>
+        <li>Price decisions are based on gut feel, not data</li>
+        <li>No historical context to understand seasonal patterns</li>
+        <li>Risk of being 15%+ above market with no idea</li>
+      </ul>
+    </div>
+    <div class="sol-card">
+      <h3>✅ With PriceIntel.sg</h3>
+      <ul class="check-list">
+        <li>Automated daily scraping — no manual work needed</li>
+        <li>Instant alerts when competitors drop price >5%</li>
+        <li>Data-driven pricing decisions every week</li>
+        <li>90-day trend charts show seasonal patterns clearly</li>
+        <li>Your exact market position on a live dashboard</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD MOCKUP -->
+<section id="dashboard" style="padding-top:0;">
+  <div class="section-tag">Live Dashboard</div>
+  <h2>Your Team Opens This Every Morning</h2>
+  <p class="section-sub">Mobile-friendly. Password protected. Updated every day at 6am SGT. No login to retailers needed.</p>
+  <div class="mockup-wrap">
+    <div class="mockup-bar">
+      <div class="dot" style="background:#FF6B6B"></div>
+      <div class="dot" style="background:#FFB347"></div>
+      <div class="dot" style="background:#22c55e"></div>
+      <div class="mockup-title">pricesintel.sg/dashboard/meod-fresh</div>
+    </div>
+    <div class="mockup-body">
+      <div class="kpi-row">
+        <div class="kpi"><div class="kpi-val red">$1.06</div><div class="kpi-label">Your Price / 100g</div></div>
+        <div class="kpi"><div class="kpi-val">$0.92</div><div class="kpi-label">Market Average</div></div>
+        <div class="kpi"><div class="kpi-val" style="color:#f59e0b;">+15%</div><div class="kpi-label">Your Premium</div></div>
+      </div>
+      <div class="chart-area">
+        <div class="chart-title">Whole Chicken — Price per 100g (SGD) · Updated 31 Mar 2026, 6:00am</div>
+        <!-- Bars -->
+        <div class="bar-row">
+          <div class="bar-label">MEOD FRESH ★</div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:80%;background:#FF6B6B;"><span>$1.06</span></div>
+            <div class="avg-line" style="left:69.2%;"><div class="avg-line-label">Avg $0.92</div></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Kee Song FP</div>
+          <div class="bar-track"><div class="bar-fill" style="width:82%;background:#6B7CFF;"><span>$1.09</span></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">AW's Market</div>
+          <div class="bar-track"><div class="bar-fill" style="width:68%;background:#6B7CFF;"><span>$0.90</span></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">FarmFresh FP</div>
+          <div class="bar-track"><div class="bar-fill" style="width:67%;background:#6B7CFF;"><span>$0.89</span></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Cold Storage</div>
+          <div class="bar-track"><div class="bar-fill" style="width:63%;background:#6B7CFF;"><span>$0.83</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section>
+  <div class="section-tag">Process</div>
+  <h2>Live in 4 Weeks, Zero Manual Work After</h2>
+  <p class="section-sub">We handle everything from setup to maintenance. You just log in and make better pricing decisions.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h4>Send Your SKU List</h4>
+      <p>Share your 20–50 core products and we map them to competitor equivalents</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h4>We Build the Scraper</h4>
+      <p>Custom scraper built for FairPrice, RedMart, Cold Storage targeting your exact SKUs</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h4>Dashboard Goes Live</h4>
+      <p>You get a URL, a password, and a walkthrough. Backfilled 30 days of data included</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h4>You Optimize Pricing</h4>
+      <p>Weekly report lands in your inbox every Monday with actionable recommendations</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-tag">Pricing</div>
+  <h2>Simple, Transparent Pricing</h2>
+  <p class="section-sub">No setup fees. No hidden costs. Cancel with 30 days notice. Cheaper than hiring a part-time analyst for one day a month.</p>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <h3>Starter</h3>
+      <div class="price-num">$299</div>
+      <div class="price-label">per month · 3-month minimum</div>
+      <ul class="feat-list">
+        <li class="feat-item">Up to 30 SKUs tracked</li>
+        <li class="feat-item">3 retailers (FP, RedMart, CS)</li>
+        <li class="feat-item">Daily scraping at 6am SGT</li>
+        <li class="feat-item">Basic dashboard</li>
+        <li class="feat-item">Weekly email report</li>
+        <li class="feat-item">CSV export</li>
+      </ul>
+    </div>
+    <div class="pricing-card featured">
+      <div class="popular-badge">MOST POPULAR</div>
+      <h3>Professional</h3>
+      <div class="price-num">$499</div>
+      <div class="price-label">per month · 3-month minimum</div>
+      <ul class="feat-list">
+        <li class="feat-item">Up to 50 SKUs tracked</li>
+        <li class="feat-item">3 retailers + 1 add-on free</li>
+        <li class="feat-item">Daily scraping + alerts</li>
+        <li class="feat-item">Advanced dashboard + trends</li>
+        <li class="feat-item">Weekly + ad-hoc reports</li>
+        <li class="feat-item">Price drop alerts (>5%)</li>
+      </ul>
+    </div>
+    <div class="pricing-card">
+      <h3>Enterprise</h3>
+      <div class="price-num">$899<span style="font-size:20px;font-weight:600;">+</span></div>
+      <div class="price-label">per month · annual commitment</div>
+      <ul class="feat-list">
+        <li class="feat-item">Unlimited SKUs</li>
+        <li class="feat-item">All retailers</li>
+        <li class="feat-item">Real-time updates</li>
+        <li class="feat-item">Custom dashboard & branding</li>
+        <li class="feat-item">API access</li>
+        <li class="feat-item">Dedicated account support</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2>Ready to Know Your Market Position?</h2>
+  <p>Join Singapore F&B brands making smarter pricing decisions every week. Setup takes 4 weeks.</p>
+  <div class="hero-btns">
+    <a href="mailto:hello@priceintel.sg" class="btn-primary">Get Started Today →</a>
+    <a href="mailto:hello@priceintel.sg" class="btn-secondary">Book a 15-min Demo</a>
+  </div>
+</div>
+
+<footer>
+  © 2026 PriceIntel.sg · Singapore · hello@priceintel.sg · Built for F&amp;B brands
+</footer>
+
+</body>
+</html>
